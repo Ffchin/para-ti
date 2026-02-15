@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Corazón</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffc0cb; /* Fondo Rosa */
+        }
+
+        /* Contenedor de las flores cayendo */
+        .falling-flower {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Pantallas */
+        .screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        #segunda-pantalla {
+            display: none;
+            padding: 20px;
+        }
+
+        /* Estilos de texto */
+        h1 {
+            color: #d1105a;
+            font-size: 3rem;
+            text-shadow: 2px 2px white;
+        }
+
+        .girasol-grande {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .frase {
+            font-size: 1.5rem;
+            color: #5c0a25;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 30px;
+            border-radius: 20px;
+            line-height: 1.6;
+        }
+
+        /* Botón */
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background-color: #ffeb3b;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px #fbc02d;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #fff176;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="primera-pantalla" class="screen">
+        <h1>HOLA CORAZÓN</h1>
+        <div class="girasol-grande">🌻</div>
+        <button onclick="mostrarMensaje()">Entrar</button>
+    </div>
+
+    <div id="segunda-pantalla" class="screen">
+        <p class="frase">
+            “Feliz 14 de febrero. Hoy quiero agradecerte por estar en mi vida, por cada risa compartida, por cada conversación que se queda en el corazón y por esa manera tan tuya de hacer que todo se sienta más ligero. Hay personas que simplemente llegan… y hacen que los días sean más bonitos. Tú eres una de ellas.” ✨
+        </p>
+    </div>
+
+    <script>
+        let intervalId;
+
+        // Función para crear flores cayendo
+        function crearFlor(emoji) {
+            const flor = document.createElement('div');
+            flor.classList.add('falling-flower');
+            flor.innerText = emoji;
+            flor.style.left = Math.random() * 100 + "vw";
+            flor.style.fontSize = Math.random() * 20 + 20 + "px";
+            flor.style.animationDuration = Math.random() * 3 + 2 + "s";
+            flor.style.opacity = Math.random();
+            
+            document.body.appendChild(flor);
+
+            setTimeout(() => {
+                flor.remove();
+            }, 5000);
+        }
+
+        // Iniciar con lluvia de rosas
+        function lluviaDeRosas() {
+            intervalId = setInterval(() => crearFlor('🌹'), 300);
+        }
+
+        // Cambiar a lluvia de rosas y girasoles
+        function mostrarMensaje() {
+            document.getElementById('primera-pantalla').style.display = 'none';
+            document.getElementById('segunda-pantalla').style.display = 'flex';
+            
+            clearInterval(intervalId); // Limpiamos la lluvia anterior
+            setInterval(() => {
+                const flores = ['🌻', '🌹', '🌸', '✨'];
+                const randomFlor = flores[Math.floor(Math.random() * flores.length)];
+                crearFlor(randomFlor);
+            }, 200);
+        }
+
+        // Empezar la lluvia al cargar
+        lluviaDeRosas();
+    </script>
+</body>
+</html>
